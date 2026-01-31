@@ -1,0 +1,1578 @@
+% =========================================================
+% 旅居计划书 - LaTeX模板
+% 编译方式: xelatex 旅居计划书.tex
+% 最后更新: 2026-01-30
+% =========================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ====== 警告抑制 ======
+\RequirePackage{silence}
+\WarningFilter{fontspec}{Font}
+
+% ====== 宏包配置 ======
+\usepackage[UTF8,fontset=none]{ctex}  % 中文支持
+\usepackage{geometry}    % 页面设置
+\usepackage{setspace}    % 行距设置
+\usepackage{titlesec}    % 标题格式设置
+\usepackage{enumitem}    % 列表格式
+\usepackage{graphicx}    % 图片支持
+\usepackage{hyperref}    % 超链接
+\usepackage{amsmath}     % 数学公式
+\usepackage{amssymb}     % 数学符号
+\usepackage{booktabs}    % 表格
+\usepackage{multirow}    % 表格多行合并
+\usepackage{fancyhdr}    % 页眉页脚
+\usepackage{tikz}        % 绘图
+\usepackage{xcolor}      % 颜色支持
+\usetikzlibrary{positioning,calc,arrows.meta,shapes.geometric}
+
+% ====== 字体配置 ======
+\setCJKmainfont{Songti SC}[
+  BoldFont=PingFang SC,
+  ItalicFont=Kaiti SC,
+  BoldItalicFont=PingFang SC
+]
+\setCJKsansfont{PingFang SC}
+\setCJKmonofont{STFangsong}
+
+% 重新定义ctex的字体命令
+\setCJKfamilyfont{zhsong}{Songti SC}
+\setCJKfamilyfont{zhhei}{PingFang SC-Medium}
+\setCJKfamilyfont{zhfs}{STFangsong}
+\setCJKfamilyfont{zhkai}{Kaiti SC}
+
+\newcommand*{\songti}{\CJKfamily{zhsong}}
+\newcommand*{\heiti}{\CJKfamily{zhhei}}
+\newcommand*{\fangsong}{\CJKfamily{zhfs}}
+\newcommand*{\kaishu}{\CJKfamily{zhkai}}
+
+% ====== 页面设置 ======
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm,
+    headheight=14.5pt
+}
+
+% ====== 字体和行距设置 ======
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\linespread{1.25}
+
+% ====== 排版优化 ======
+\tolerance=1000
+\emergencystretch=2em
+\hyphenpenalty=500
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\hfuzz}{1pt}
+\setlength{\vfuzz}{1pt}
+
+% ====== 标题格式设置 ======
+% 一级标题
+\titleformat{\section}
+    {\heiti\zihao{3}\bfseries\centering}
+    {\thesection}
+    {1em}
+    {}
+\titlespacing*{\section}{0pt}{0.5\baselineskip}{0.5\baselineskip}
+
+% 二级标题
+\titleformat{\subsection}
+    {\heiti\zihao{4}\bfseries}
+    {\thesubsection}
+    {1em}
+    {}
+\titlespacing*{\subsection}{0pt}{0.5\baselineskip}{0pt}
+
+% 三级标题
+\titleformat{\subsubsection}
+    {\heiti\zihao{-4}\bfseries}
+    {\thesubsubsection}
+    {1em}
+    {}
+\titlespacing*{\subsubsection}{0pt}{0.5\baselineskip}{0pt}
+
+% ====== 超链接设置 ======
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+% ====== 页眉页脚设置 ======
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\zihao{5}\songti 旅居计划}
+\fancyfoot[C]{\zihao{5}{\rmfamily\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ====== 自定义命令 ======
+% 创建一个简单的提示框
+\newcommand{\tipbox}[2]{
+  \begin{center}
+  \fcolorbox{#1}{#1!10}{
+    \parbox{0.9\textwidth}{
+      \vspace{0.5em}
+      \textbf{#2}
+      \vspace{0.5em}
+    }
+  }
+  \end{center}
+}
+
+% 创建优先级标签
+\newcommand{\priority}[1]{
+  \ifstrequal{#1}{高}{
+    \textcolor{red}{\textbf{[高优先级]}}
+  }{
+    \ifstrequal{#1}{中}{
+      \textcolor{orange}{\textbf{[中优先级]}}
+    }{
+      \textcolor{green}{\textbf{[低优先级]}}
+    }
+  }
+}
+
+% ====== 文档信息 ======
+\title{\heiti\zihao{2}\bfseries 旅居计划书}
+\author{}
+\date{}
+
+% ====== 正文开始 ======
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+% ====== 目录 ======
+\newpage
+\setcounter{page}{1}
+
+\setcounter{tocdepth}{3}
+\tableofcontents
+
+\newpage
+
+% ====== 正文部分 ======
+
+\section{项目概述}
+
+\subsection{旅居目标}
+
+本旅居计划旨在通过在[目的地]的长期居住体验,实现以下核心目标:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{文化体验}: 深度了解当地文化、风俗和生活方式
+    \item \textbf{语言提升}: 提高外语能力,达到流利交流水平
+    \item \textbf{个人成长}: 拓展视野,增强独立生活和适应能力
+    \item \textbf{职业发展}: 探索远程工作机会,建立国际人脉
+\end{itemize}
+
+\subsection{基本信息}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3cm}p{8cm}}
+\toprule
+\textbf{项目} & \textbf{内容} \\
+\midrule
+旅居目的地 & [国家/城市名称] \\
+计划时长 & [例如:6个月 / 1年] \\
+出发时间 & [YYYY年MM月] \\
+预算范围 & [例如:每月5,000-8,000元] \\
+旅居性质 & [工作度假 / 学习进修 / 体验生活] \\
+\bottomrule
+\end{tabular}
+\caption{旅居计划基本信息}
+\end{table}
+
+\section{中国旅居城市指南}
+
+\subsection{城市概览}
+
+本节整理了国内\textbf{25+个}兼具烟火气和交通便利性的旅居城市,按地理区域划分,帮助您根据季节、主题和预算选择适合的旅居目的地。
+
+\begin{table}[htbp]
+\centering
+\tiny
+\begin{tabular}{p{1.5cm}p{2cm}p{1.5cm}p{5cm}p{3cm}}
+\toprule
+\textbf{区域} & \textbf{推荐城市} & \textbf{预算(月)} & \textbf{核心亮点} & \textbf{最佳季节} \\
+\midrule
+\multirow{5}{*}{西南} & 成都 & 5,000-8,000 & 美食之都、慢生活、周边资源丰富 & 全年 \\
+ & 重庆 & 4,000-7,000 & 8D魔幻山城、火锅、江湖气 & 春秋 \\
+ & 大理 & 1,500-3,000 & 苍山洱海、慢生活、多元文化 & 全年 \\
+ & 玉溪 & 1,000-3,500 & 立体气候、运动康养 & 冬夏皆可 \\
+ & 西双版纳 & 2,000-4,000 & 热带风情、傣族文化 & 冬季 \\
+\midrule
+\multirow{3}{*}{江南} & 苏州 & 4,000-7,000 & 古典园林、水乡古镇、精致生活 & 春秋 \\
+ & 扬州 & 3,000-6,000 & 淮扬美食、慢生活典范 & 春季 \\
+ & 镇江 & 3,000-5,000 & 城市山林、生活成本低 & 春秋 \\
+\midrule
+\multirow{2}{*}{中部} & 武汉 & 4,000-7,000 & 过早文化、九省通衢 & 春秋 \\
+ & 柳州 & 2,000-4,000 & 螺蛳粉之都、山水市井 & 全年 \\
+\midrule
+\multirow{4}{*}{西北} & 西安 & 3,000-6,000 & 十三朝古都、碳水美食 & 春秋 \\
+ & 兰州 & 2,500-5,000 & 黄河风情、牛肉面文化 & 夏季 \\
+ & 乌鲁木齐 & 3,000-6,000 & 新疆首府、交通便利、四季分明 & 全年 \\
+ & 伊宁 & 2,500-5,000 & 气候宜居、塞外江南 & 夏季 \\
+\midrule
+\multirow{3}{*}{东北} & 沈阳 & 2,500-5,000 & 东北烧烤、澡堂文化 & 夏季 \\
+ & 大连 & 4,000-7,000 & 滨海浪漫、海鲜美食 & 夏季 \\
+ & 延吉 & 2,500-5,000 & 朝鲜族特色、边境风情 & 夏季 \\
+\midrule
+\multirow{3}{*}{东南} & 泉州 & 4,000-7,000 & 闽南文化、宗教博物馆 & 冬季 \\
+ & 厦门 & 5,000-8,000 & 文艺海岛、侨乡风情 & 春秋 \\
+ & 景德镇 & 2,000-4,000 & 瓷都、艺术氛围浓厚 & 全年 \\
+\midrule
+\multirow{2}{*}{华南} & 湛江 & 3,000-6,000 & 热带海滨、候鸟胜地 & 冬季 \\
+ & 北海 & 2,000-5,000 & 高性价比海滨、躺平圣地 & 全年 \\
+\midrule
+\multirow{3}{*}{山东} & 青岛 & 4,000-8,000 & 滨海城市、啤酒海鲜 & 夏季 \\
+ & 烟台 & 3,000-6,000 & 北方海滨、生活节奏慢 & 夏季 \\
+ & 威海 & 3,000-6,000 & 北京中产后花园 & 夏季 \\
+\bottomrule
+\end{tabular}
+\caption{中国旅居城市概览}
+\end{table}
+
+\subsection{西南地区}
+
+\subsubsection{成都·四川}
+
+\textbf{核心亮点}: "天府之国",生活气息浓厚,美食之都,周边旅游资源丰富
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 单人生活成本: 约2,995元/月
+    \item 一顿饭: 约20元
+    \item 夜生活在中国全球排名第16位
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 双流/天府国际机场(西部航空枢纽)
+    \item 高铁枢纽(连接西南、华中、华南)
+    \item 西部交通核心枢纽,高铁网络密集
+\end{itemize}
+
+\textbf{适合人群}: 追求慢生活与美食的旅居者、数字游民
+
+\textbf{最佳季节}: 全年适宜,春秋最佳(3-5月,9-11月)
+
+\subsubsection{大理·云南}
+
+\textbf{核心亮点}: 苍山洱海、慢生活底色、成熟的旅居社区、多元文化
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 单间带独卫: 700-1000元/月(淡季)
+    \item 下关、凤阳邑区域: 约600元/月(淡季)
+    \item 旅居1500元/月就够了
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 大理机场(连接昆明、成都等城市)
+    \item 动车2小时到昆明,连接省内主要城市
+    \item 市内公交和出租车便利
+\end{itemize}
+
+\textbf{热门区域}:
+\begin{itemize}
+    \item 大理古城(便利但商业化)
+    \item 洱海边(环境好但租金高)
+    \item 凤阳邑(文艺社区,性价比高)
+\end{itemize}
+
+\textbf{最佳季节}: 全年适宜,3-5月(春季花开),10-12月(秋高气爽)
+
+\subsubsection{元江·云南}
+
+\textbf{核心亮点}: 干热河谷暖冬、民族风情浓郁、物价洼地
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 月租公寓: 600-900元(很普遍)
+    \item 最低月生活成本: 1500元起
+    \item 餐馆消费不高,自己做饭成本极低
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 中老铁路沿线,交通网络四通八达
+    \item 公交车往返县城和旅居小区
+    \item 距离昆明约3小时车程
+\end{itemize}
+
+\textbf{注意事项}: 仅有县医院级别,医疗资源相对一般
+
+\textbf{最佳季节}: 冬季(11-2月)避寒最佳时期
+
+\subsection{江南地区}
+
+\subsubsection{苏州·江苏}
+
+\textbf{核心亮点}: "百园之城"、水乡古镇、精致生活
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 市区房价: 2.5-4万元/㎡
+    \item 古城区一室一厅月租: 2,000-3,500元
+    \item 整体物价水平较高
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 紧邻上海,融入长三角1小时生活圈
+    \item 苏州北站高铁便利
+    \item 市内地铁发达
+\end{itemize}
+
+\textbf{最佳季节}: 春秋最佳(3-5月,9-11月)
+
+\subsubsection{扬州·江苏}
+
+\textbf{核心亮点}: "世界美食之都"、淮扬美食、"慢生活"典范
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 生活成本适中
+    \item 早茶文化发达,价格亲民
+    \item 住宿选择多样
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 扬州泰州国际机场
+    \item 连淮扬镇高铁沿线城市
+    \item 距离上海约2.5小时车程
+\end{itemize}
+
+\textbf{特色体验}:
+\begin{itemize}
+    \item 早茶文化(冶春茶社、富春茶社)
+    \item 瘦西湖、个园、何园
+    \item 淮扬菜发源地,美食丰富
+    \item 大运河文化
+\end{itemize}
+
+\textbf{适合人群}: 喜欢清淡美食和园林文化的旅居者、追求慢生活的人
+
+\textbf{最佳季节}: 春季最佳(3-5月,"烟花三月下扬州")
+
+\subsubsection{镇江·江苏}
+
+\textbf{核心亮点}: "城市山林"、历史文化深厚、生活成本较低
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 住房价格是全江苏最低的
+    \item 生活成本相对不高
+    \item 租房价格亲民
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 高铁至南京20分钟
+    \item 到上海约1小时
+    \item 长三角核心区
+    \item 正在加快完善现代化综合交通运输体系
+\end{itemize}
+
+\textbf{城市特点}:
+\begin{itemize}
+    \item 江南古城,"城市山林"
+    \item 文化底蕴深厚,保留了"文化味+烟火气+潮经济"的特色
+    \item 生活节奏悠闲舒适
+    \item 饮食特色丰富(镇江醋、锅盖面等)
+\end{itemize}
+
+\textbf{适合人群}: 追求性价比的旅居者、喜欢历史文化的人
+
+\textbf{最佳季节}: 春秋最佳(3-5月,9-11月)
+
+\subsection{华南地区}
+
+\subsubsection{湛江·广东}
+
+\textbf{核心亮点}: 热带滨海城市、冬无严寒、"候鸟"旅居胜地、海鲜美食丰富
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 蔬菜: 约2元/斤
+    \item 猪肉: 约10元/斤
+    \item 排骨: 20多元/斤
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 广湛高铁通车,进入大湾区"1.5小时生活圈"
+    \item 湛江机场
+    \item 港口城市
+\end{itemize}
+
+\textbf{热门区域}:
+\begin{itemize}
+    \item 鼎龙湾(康养旅居项目)
+    \item 金沙湾(暖阳沙滩)
+\end{itemize}
+
+\textbf{最佳季节}: 冬季(11-2月)避寒最佳时期
+
+\subsubsection{北海·广西}
+
+\textbf{核心亮点}: 滨海城市、有银滩和涠洲岛、海鲜便宜、生活节奏慢
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 海景房租金: 每月不到900元可租到两室一线海景房
+    \item 62平公寓: 约994元/月/人
+    \item 旅居月费用: 约5000元(含吃住、旅游团、路费)
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 福成机场
+    \item 动车连接南宁
+    \item 交通便利
+\end{itemize}
+
+\textbf{适合人群}: 想要"躺平"或养老的人群、预算有限的旅居者
+
+\textbf{最佳季节}: 全年适宜
+
+\subsection{山东半岛}
+
+\subsubsection{青岛·山东}
+
+\textbf{核心亮点}: 滨海城市、啤酒海鲜文化、烟火气十足
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 43天旅居总费用约7,030元(平均每月约4,800元)
+    \item 吃饭成本: 50元/天/人
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 青岛胶东国际机场
+    \item 高铁枢纽
+    \item 市内共有9个长途汽车站
+\end{itemize}
+
+\textbf{热门区域}:
+\begin{itemize}
+    \item 崂山区(靠近海边,开车10-20分钟)
+    \item 市北区欢乐滨海城
+    \item 八大关(万国建筑)
+\end{itemize}
+
+\textbf{最佳季节}: 夏季(7-9月)避暑最佳时期
+
+\subsection{西北地区}
+
+\subsubsection{西安·陕西}
+
+\textbf{核心亮点}: 十三朝古都、历史文化厚重、回民街等美食街区
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 生活成本相对较低,有"地理套利"机会
+    \item 一碗羊肉泡馍: 20-30元
+    \item 肉夹馍: 约10元
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 西北高铁核心枢纽
+    \item 咸阳国际机场(西北航空枢纽)
+    \item 连接西北、华中、华北
+\end{itemize}
+
+\textbf{烟火气体现}:
+\begin{itemize}
+    \item 回民街(著名美食文化街区)
+    \item 碳水美食丰富、肉夹馍只要10块钱
+    \item 早市文化、夜市热闹
+\end{itemize}
+
+\textbf{适合人群}: 历史文化爱好者、美食爱好者、以西安为中心探索西北地区的旅行者
+
+\textbf{最佳季节}: 春秋最佳(3-5月,9-11月)
+
+\textbf{必体验}: 兵马俑、大雁塔、古城墙、回民街美食
+
+\subsubsection{兰州·甘肃}
+
+\textbf{核心亮点}: 黄河风情、牛肉面文化、西北门户城市
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 生活成本相对较低
+    \item 牛肉面: 6-10元(物美价廉)
+    \item 住宿选择多样
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 陆域几何中心
+    \item 高铁枢纽(通往新疆、青海要道)
+    \item 中川机场
+\end{itemize}
+
+\textbf{适合人群}: 喜欢西北风情的人、以兰州为基地探索甘青宁的旅行者、美食爱好者
+
+\textbf{最佳季节}: 夏季最佳(6-8月)避暑胜地
+
+\textbf{特色体验}:
+\begin{itemize}
+    \item 黄河铁桥
+    \item 正宁路夜市
+    \item 白塔山
+    \item 品尝正宗兰州牛肉面
+\end{itemize}
+
+\subsubsection{乌鲁木齐·新疆}
+
+\textbf{核心亮点}: 新疆首府、基础设施最完善、经济发达、就业机会多
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 物价相对较高(被称为"一线城市的消费,三线城市的工资")
+    \item 一顿拌面约35元
+    \item 一杯奶茶约18元
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 地窝堡国际机场(连接国内外主要城市)
+    \item 高铁枢纽(连接兰州、内地城市)
+    \item 市内地铁和BRT快速公交
+\end{itemize}
+
+\textbf{城市特点}:
+\begin{itemize}
+    \item 2023年游人首度破亿,城市活力强劲
+    \item 自来水普及率97.86\%,城市燃气普及率89.33\%
+    \item 周边有南山滑雪场,白天可滑雪,晚上回城生活便利
+    \item 冬季相比伊宁稍暖一些
+\end{itemize}
+
+\textbf{适合人群}: 追求便利、就业机会多的人、喜欢新疆文化的人
+
+\textbf{最佳季节}: 全年适宜,夏季(6-9月)最佳
+
+\subsubsection{伊宁·新疆}
+
+\textbf{核心亮点}: 国家级"气候宜居城市"、塞外江南、夏季凉爽避暑胜地
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 生活成本不高,日常买菜购物方便
+    \item 物价比乌鲁木齐低
+    \item 房价是北疆城市中相对较低的
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 伊宁机场(连接疆内主要城市)
+    \item 高铁连接乌鲁木齐
+    \item 市内公交和出租车便利
+\end{itemize}
+
+\textbf{城市特点}:
+\begin{itemize}
+    \item \textbf{夏季凉爽},被列入中国候鸟式养老夏季栖息地适宜度指数
+    \item 伊犁被誉为"十大魅力打卡之城",处处皆画卷
+    \item 周边有赛里木湖、那拉提草原、特克斯八卦城等著名景点
+    \item 群山环绕、花海、雪山、森林草场资源丰富
+\end{itemize}
+
+\textbf{适合人群}: 退休养老人士、追求舒适气候和优美环境的人、喜欢自然风光的人
+
+\textbf{最佳季节}: 夏季(6-8月)避暑最佳时期
+
+\textbf{旅居建议}: 暑期民宿预订量同比翻倍增长,建议提前预订住宿
+
+\subsection{东北地区}
+
+\subsubsection{沈阳·辽宁}
+
+\textbf{核心亮点}: 东北烧烤、澡堂文化、生活成本亲民
+
+\textbf{生活成本}:
+\begin{itemize}
+    \item 被称为二线城市的"性价比之王"
+    \item 早餐极便宜(8元包子很受欢迎)
+    \item 供暖费: 23-26元/㎡
+\end{itemize}
+
+\textbf{交通便利性}:
+\begin{itemize}
+    \item 东北高铁网络枢纽
+    \item 桃仙国际机场
+    \item 连接东北各大城市
+\end{itemize}
+
+\textbf{烟火气体现}:
+\begin{itemize}
+    \item 小河沿早市("东北No.1早市")
+    \item 八一早市(价格非常实惠)
+    \item 丰富的小吃和传统美食
+\end{itemize}
+
+\textbf{最佳季节}: 夏季最佳(6-8月)避暑
+
+\subsection{旅居路线规划建议}
+
+\subsubsection{美食之旅路线}
+
+\textbf{川湘酸辣辣味路线}(2-3个月):
+
+成都/重庆(川渝辣) $\rightarrow$ 柳州(酸辣螺蛳粉) $\rightarrow$ 延吉(朝鲜族风味) $\rightarrow$ 沈阳(东北烧烤)
+
+\textbf{特色美食深度体验}:
+\begin{itemize}
+    \item 成都/重庆: 火锅、串串香、川菜(2-3周)
+    \item 柳州: 螺蛳粉、广西米粉(1-2周)
+    \item 延吉: 朝鲜族汤饭、参鸡汤、烤肉(1-2周)
+    \item 沈阳: 东北烧烤、铁锅炖、早市文化(1-2周)
+\end{itemize}
+
+\textbf{预算参考}: 约15,000-25,000元(2-3个月,含住宿、餐饮、交通)
+
+\subsubsection{历史人文之旅路线}
+
+\textbf{古代文明深度路线}(2-3个月):
+
+西安(唐风) $\rightarrow$ 洛阳/开封(宋韵) $\rightarrow$ 扬州/苏州(明清园林) $\rightarrow$ 泉州(海丝文化)
+
+\textbf{预算参考}: 约20,000-30,000元(2-3个月,含门票、住宿、餐饮、交通)
+
+\subsubsection{冬季避寒路线}
+
+\textbf{华南滨海避寒路线}(3-4个月):
+
+湛江(粤西滨海) $\rightarrow$ 北海(广西海滨) $\rightarrow$ 泉州(闽南暖冬) $\rightarrow$ 西双版纳(热带风情)
+
+\textbf{预算参考}: 约15,000-25,000元(3-4个月,含住宿、餐饮、交通)
+
+\subsubsection{夏季避暑路线}
+
+\textbf{西南山地避暑路线}(2-3个月):
+
+玉溪(抚仙湖) $\rightarrow$ 大理(苍山) $\rightarrow$ 威海/烟台(海滨) $\rightarrow$ 沈阳(东北凉爽)
+
+\textbf{预算参考}: 约15,000-25,000元(2-3个月,含住宿、餐饮、交通)
+
+\subsection{预算规划参考}
+
+\subsubsection{低预算旅居}
+
+\textbf{月均3,000-5,000元}
+
+推荐城市: 元江(1500元/月起)、嵩明、沙溪、西安、兰州、沈阳、北海、乳山银滩
+
+\textbf{适合人群}: 预算有限的旅居者、学生党、间隔年青年
+
+\textbf{省钱技巧}:
+\begin{itemize}
+    \item 选择长租(3个月起)
+    \item 自己做饭
+    \item 选择郊区区域
+    \item 避开旅游旺季
+\end{itemize}
+
+\subsubsection{中等预算旅居}
+
+\textbf{月均5,000-8,000元}
+
+推荐城市: 大理(1500元/月)、玉溪、攀枝花、西双版纳、镇江、扬州、武汉、柳州、湛江、烟台
+
+\textbf{适合人群}: 数字游民、远程工作者、中等收入旅居者
+
+\textbf{生活方式}:
+\begin{itemize}
+    \item 可以选择不错的民宿或公寓
+    \item 偶尔外出就餐
+    \item 周末周边游
+    \item 参加一些文化活动
+\end{itemize}
+
+\subsubsection{高预算旅居}
+
+\textbf{月均8,000-15,000元}
+
+推荐城市: 成都(3000元/月)、重庆、苏州、泉州、厦门、青岛、威海(非乳山)
+
+\textbf{适合人群}: 高收入数字游民、追求生活品质的旅居者、家庭旅居
+
+\textbf{生活方式}:
+\begin{itemize}
+    \item 精品公寓或民宿
+    \item 频繁外出就餐
+    \item 文化活动、健身房等
+    \item 周边短途旅行
+\end{itemize}
+
+\newpage
+
+\section{目的地分析}
+
+\subsection{为什么选择这里?}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+    \item \textbf{文化魅力}: [描述当地文化特色,如历史底蕴、艺术氛围、生活节奏等]
+
+    \item \textbf{生活环境}: [说明当地的气候条件、城市安全度、医疗资源、基础设施等]
+
+    \item \textbf{经济因素}: [分析生活成本、汇率优势、消费水平等]
+
+    \item \textbf{语言环境}: [说明当地语言环境,是否适合语言学习]
+
+    \item \textbf{签证政策}: [介绍当地签证政策,是否容易获得长期居留许可]
+\end{enumerate}
+
+\subsection{挑战与应对}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3.5cm}p{5cm}p{4cm}}
+\toprule
+\textbf{可能挑战} & \textbf{具体表现} & \textbf{应对策略} \\
+\midrule
+语言障碍 & 日常沟通困难 & 提前学习基础,使用翻译软件 \\
+文化差异 & 生活习惯冲突 & 保持开放心态,主动了解当地文化 \\
+孤独感 & 缺乏社交圈 & 加入当地社群,参加线下活动 \\
+经济压力 & 生活成本超预期 & 建立应急基金,控制开支 \\
+安全问题 & 治安风险 & 选择安全区域,购买保险 \\
+\bottomrule
+\end{tabular}
+\caption{旅居可能面临的挑战及应对措施}
+\end{table}
+
+\section{详细时间规划}
+
+\subsection{行前准备阶段}(提前3-6个月)
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{2.5cm}p{6cm}p{1.5cm}p{2cm}}
+\toprule
+\textbf{时间节点} & \textbf{任务内容} & \textbf{优先级} & \textbf{完成状态} \\
+\midrule
+T-6个月 & 确定目的地,制定初步计划 & 高 & $\square$ \\
+\midrule
+T-5个月 & 开始语言学习,了解签证要求 & 高 & $\square$ \\
+\midrule
+T-4个月 & 办理护照(如需要),研究签证材料 & 高 & $\square$ \\
+\midrule
+T-3个月 & 预订机票,安排住宿 & 高 & $\square$ \\
+\midrule
+T-2个月 & 购买保险,整理行李清单 & 中 & $\square$ \\
+\midrule
+T-1个月 & 确认所有预订,处理国内事务 & 高 & $\square$ \\
+\midrule
+出发前1周 & 最后检查,准备出发 & 高 & $\square$ \\
+\bottomrule
+\end{tabular}
+\caption{行前准备时间表}
+\end{table}
+
+\subsection{旅居阶段规划 (两年期)}
+
+\subsubsection{阶段一: 适应与探索期 (第1-3个月)}
+
+\textbf{阶段目标}: 建立基础生活能力,克服初期文化冲击
+
+\textbf{核心任务:}
+\begin{enumerate}
+    \item \textbf{生活安顿} (第1个月)
+    \begin{itemize}
+        \item 寻找并确定长期住所
+        \item 开通银行账户、电话卡等基础服务
+        \item 建立基本生活圈(超市、菜市场、药店、交通路线)
+        \item 学习基本生活用语(购物、问路、点餐等)
+    \end{itemize}
+
+    \item \textbf{环境熟悉} (第2个月)
+    \begin{itemize}
+        \item 探索城市主要区域和地标
+        \item 注册当地语言课程或参加语言交换活动
+        \item 尝试当地特色美食和生活方式
+        \item 加入旅居者社群或本地兴趣小组
+    \end{itemize}
+
+    \item \textbf{初步融入} (第3个月)
+    \begin{itemize}
+        \item 评估当前住所是否适合长期居住
+        \item 建立首批当地人际关系
+        \item 测试远程工作或学习计划的可行性
+        \item 制定后续阶段的详细计划
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{阶段二: 深度融入期 (第4-12个月)}
+
+\textbf{阶段目标}: 深度体验当地文化,建立稳定生活节奏
+
+\textbf{核心任务:}
+\begin{enumerate}
+    \item \textbf{语言与文化} (第4-6个月)
+    \begin{itemize}
+        \item 语言能力达到日常流利交流水平
+        \item 深入参与当地文化活动(节日、庆典、市集)
+        \item 定期参加当地课程或工作坊(烹饪、手工艺、艺术等)
+        \item 建立稳定的社交圈(当地朋友、旅居伙伴)
+    \end{itemize}
+
+    \item \textbf{多城市探索} (第7-9个月)
+    \begin{itemize}
+        \item 探索周边2-3个城市或景点(短期旅行)
+        \item 体验不同地区的生活方式和文化差异
+        \item 记录旅居见闻和感悟
+        \item 评估是否需要调整旅居计划或目的地
+    \end{itemize}
+
+    \item \textbf{生活深化} (第10-12个月)
+    \begin{itemize}
+        \item 像当地人一样生活(逛菜市场、参加社区活动)
+        \item 可能开始学习新技能或深入研究某领域
+        \item 建立长期的友谊和人际网络
+        \item 总结第一年的旅居经历,规划第二年
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{阶段三: 区域拓展期 (第13-18个月)}
+
+\textbf{阶段目标}: 拓展旅居范围,深化多元文化体验
+
+\textbf{核心任务:}
+\begin{enumerate}
+    \item \textbf{新城市体验} (第13-15个月)
+    \begin{itemize}
+        \item 迁移至新的城市或地区(体验不同生活节奏)
+        \item 应用第一阶段习得的生活技能
+        \item 对比不同城市的生活成本和宜居性
+        \item 快速适应新环境的能力训练
+    \end{itemize}
+
+    \item \textbf{深度项目} (第16-18个月)
+    \begin{itemize}
+        \item 投入某项长期项目(学习、创作、志愿服务等)
+        \item 建立跨区域的人际网络
+        \item 可能的签证延期或续签准备
+        \item 记录旅居中期反思和成长
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{阶段四: 整合与规划期 (第19-24个月)}
+
+\textbf{阶段目标}: 总结旅居收获,规划未来方向
+
+\textbf{核心任务:}
+\begin{enumerate}
+    \item \textbf{成果巩固} (第19-21个月)
+    \begin{itemize}
+        \item 巩固语言技能和生活经验
+        \item 完成个人项目或学习目标
+        \item 与当地朋友建立深度联系
+        \item 收集和整理旅居资料(照片、日记、纪念品)
+    \end{itemize}
+
+    \item \textbf{未来规划} (第22-24个月)
+    \begin{itemize}
+        \item 全面总结两年旅居经历和收获
+        \item 评估旅居对个人成长的影响
+        \item 决定下一步方向(继续旅居、回国、前往新目的地)
+        \item 与当地朋友和社群道别
+        \item 处理退租、资金转移等事务
+        \item 预订返程或下一程机票
+    \end{itemize}
+\end{enumerate}
+
+\textbf{长期旅居建议}:
+\begin{itemize}
+    \item \textbf{季节性调整}: 根据气候选择合适的城市(冬季避寒/夏季避暑)
+    \item \textbf{预算管理}: 每季度回顾支出,及时调整消费习惯
+    \item \textbf{社交维系}: 定期与家人朋友保持联系,避免孤独感
+    \item \textbf{灵活应变}: 保持开放心态,接受计划可能的变化
+    \item \textbf{健康优先}: 定期体检,保持运动习惯,购买医疗保险
+    \item \textbf{持续学习}: 把旅居当作人生大学,不断吸收新知识
+\end{itemize}
+
+\section{预算规划}
+
+\subsection{月度预算明细}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{4cm}p{3cm}p{3cm}p{3cm}}
+\toprule
+\textbf{支出类别} & \textbf{预计金额(当地货币)} & \textbf{预计金额(人民币)} & \textbf{占比} \\
+\midrule
+住宿 & & & \\
+餐饮 & & & \\
+交通 & & & \\
+通讯 & & & \\
+保险 & & & \\
+语言课程 & & & \\
+娱乐社交 & & & \\
+购物杂项 & & & \\
+应急储备 & & & \\
+\midrule
+\textbf{月度总计} & & & \textbf{100\%} \\
+\bottomrule
+\end{tabular}
+\caption{月度预算明细}
+\end{table}
+
+\subsection{一次性支出}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{4cm}p{3cm}p{3cm}}
+\toprule
+\textbf{支出项目} & \textbf{预计金额} & \textbf{备注} \\
+\midrule
+往返机票 & & \\
+签证费用 & & \\
+保险费用 & & \\
+行李装备 & & \\
+初始押金 & & \\
+语言课程学费 & & \\
+\midrule
+\textbf{一次性支出总计} & & \\
+\bottomrule
+\end{tabular}
+\caption{一次性支出预算}
+\end{table}
+
+\subsection{资金管理建议}
+
+\textbf{资金管理要点:}
+
+\begin{itemize}
+    \item 准备至少3个月的应急基金,存入易于取用的账户
+    \item 使用无手续费的银行卡,关注汇率波动
+    \item 定期记录支出,确保不超预算
+    \item 保留付款凭证,了解退税政策
+\end{itemize}
+
+\section{住宿与生活}
+
+\subsection{住宿选择}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3cm}p{5cm}p{2cm}p{3cm}}
+\toprule
+\textbf{住宿类型} & \textbf{优缺点} & \textbf{适合人群} & \textbf{月均成本} \\
+\midrule
+合租公寓 & 成本低,易于社交,但隐私少 & 预算有限的旅居者 & \\
+\midrule
+独立公寓 & 隐私好,但成本较高 & 追求独立空间者 & \\
+\midrule
+家庭旅馆 & 可体验当地生活,但规则多 & 想要深度文化体验者 & \\
+\midrule
+青年旅舍 & 成本最低,社交性强 & 短期过渡或预算紧张 & \\
+\bottomrule
+\end{tabular}
+\caption{住宿类型对比}
+\end{table}
+
+\subsection{寻找住宿渠道}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{线上平台}: [列出当地租房网站,如Airbnb、Booking等]
+    \item \textbf{当地中介}: [说明是否需要通过中介,费用如何]
+    \item \textbf{社交网络}: [Facebook群组、当地论坛等]
+    \item \textbf{实地寻找}: [到达后如何实地寻找房源]
+\end{itemize}
+
+\subsection{生活服务设置}
+
+\subsubsection{必需服务清单}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+    \item \textbf{银行账户}: [说明开户流程和所需材料]
+    \item \textbf{电话卡}: [推荐当地运营商,套餐选择]
+    \item \textbf{网络服务}: [如何选择网络供应商]
+    \item \textbf{交通卡}: [当地交通卡办理方式]
+    \item \textbf{医疗保险}: [推荐保险方案]
+\end{enumerate}
+
+\section{法律与签证}
+
+\subsection{签证类型与申请}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3cm}p{5cm}p{2cm}p{3cm}}
+\toprule
+\textbf{签证类型} & \textbf{适用条件} & \textbf{停留时长} & \textbf{费用} \\
+\midrule
+旅游签证 & & & \\
+\midrule
+学生签证 & & & \\
+\midrule
+工作假期签证 & & & \\
+\midrule
+长期居留签证 & & & \\
+\bottomrule
+\end{tabular}
+\caption{签证类型对比}
+\end{table}
+
+\subsection{所需材料}
+
+\textbf{签证申请材料清单:}
+
+\begin{itemize}[leftmargin=2em]
+    \item 有效护照(有效期至少6个月)
+    \item 签证申请表
+    \item 照片(符合规格要求)
+    \item 旅行保险证明
+    \item 资金证明
+    \item 住宿证明
+    \item 往返机票预订
+    \item [其他特殊材料]
+\end{itemize}
+
+\subsection{法律注意事项}
+
+\begin{itemize}[leftmargin=2em]
+    \item 了解当地法律和习俗,避免无意违规
+    \item 注意签证有效期,及时办理延期或离境
+    \item 如需工作,确认签证是否允许,了解税务规定
+    \item 保留重要文件复印件,存放在不同地方
+\end{itemize}
+
+\section{健康与安全}
+
+\subsection{行前健康准备}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+    \item \textbf{体检建议}: [列出建议检查的项目]
+    \item \textbf{疫苗接种}: [说明当地要求的疫苗接种]
+    \item \textbf{药品准备}: [列出常用药品清单]
+    \item \textbf{视力检查}: [备用眼镜/隐形眼镜]
+    \item \textbf{牙科检查}: [提前处理牙齿问题]
+\end{enumerate}
+
+\subsection{医疗保险}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3cm}p{5cm}p{2cm}p{3cm}}
+\toprule
+\textbf{保险类型} & \textbf{保障范围} & \textbf{保额建议} & \textbf{费用} \\
+\midrule
+旅行保险 & & & \\
+\midrule
+医疗保险 & & & \\
+\midrule
+意外保险 & & & \\
+\bottomrule
+\end{tabular}
+\caption{保险类型对比}
+\end{table}
+
+\subsection{安全须知}
+
+\textbf{安全要点:}
+
+\begin{itemize}[leftmargin=2em]
+    \item 选择安全区域居住,避免治安不好的街区
+    \item 保管好护照、钱包等重要物品
+    \item 不轻易透露个人信息和住址
+    \item 晚上避免单独出行,保持警觉
+    \item 下载当地紧急联系app,保存报警电话
+    \item 与家人朋友保持定期联系
+\end{itemize}
+
+\section{旅居活动与体验}
+
+\subsection{日常活动建议}
+
+\subsubsection{生活体验类活动}
+
+深度体验当地生活,像本地人一样生活:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{当地市场体验}: 去菜市场买菜,体验当地食材和生活文化
+    \item \textbf{自己做饭}: 在住处自己做饭,感受居家生活的节奏
+    \item \textbf{咖啡厅办公}: 去当地咖啡厅工作或阅读,享受慢节奏时光
+    \item \textbf{早市夜市}: 探索当地早市和夜市,品尝地道美食
+\end{itemize}
+
+\subsubsection{社交与文化类活动}
+
+主动融入当地社区,建立人际关系:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{参加社区活动}: 参加当地人组织的集市和社区活动
+    \item \textbf{结交本地朋友}: 与当地人交流,结交一两个本地朋友
+    \item \textbf{志愿者工作}: 在当地组织做志愿者活动
+    \item \textbf{文化节日}: 参加当地传统节日和庆典
+\end{itemize}
+
+\subsubsection{技能学习与运动}
+
+利用旅居时间学习新技能或培养运动习惯:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{户外运动}: 攀岩、滑雪、滑翔伞、徒步、游泳
+    \item \textbf{参加课程}: 报名当地语言课程、烹饪课、手工艺课
+    \item \textbf{运动俱乐部}: 加入当地跑步俱乐部、瑜伽馆、健身房
+    \item \textbf{技能提升}: 学习摄影、视频剪辑、写作等实用技能
+\end{itemize}
+
+\subsubsection{文化与艺术体验}
+
+丰富精神生活,提升文化素养:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{博物馆与美术馆}: 参观当地博物馆、美术馆
+    \item \textbf{音乐会与演出}: 在当地音乐厅听音乐会,观看传统演出
+    \item \textbf{历史遗迹}: 探索当地历史遗迹、古建筑
+    \item \textbf{艺术展览}: 参加艺术展览和文化活动
+\end{itemize}
+
+\subsubsection{个性化兴趣发展}
+
+根据个人兴趣发展长期爱好:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{阅读与写作}: 利用旅居时间大量阅读,撰写游记或日记
+    \item \textbf{创作项目}: 进行个人创作项目(绘画、音乐、手工艺等)
+    \item \textbf{收藏爱好}: 集邮、收集当地特色物品
+    \item \textbf{深度学习}: 专攻特定技能并试图掌握它
+\end{itemize}
+
+\subsection{旅居生活建议}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+    \item \textbf{像本地人一样生活}: 不要只是观光,而是融入当地生活节奏
+    \item \textbf{找到志同道合的人}: 如果要结伴旅居,找消费观念、性格合得来的人
+    \item \textbf{平衡休闲与充实}: 既要放松身心,也要保持生活的充实感
+    \item \textbf{保持开放心态}: 接纳不同的生活方式和文化差异
+    \item \textbf{定期总结反思}: 记录旅居经历,定期反思收获和不足
+\end{enumerate}
+
+\subsection{东南亚旅居城市推荐}
+
+\subsubsection{泰国清迈}
+
+\textbf{核心优势}:
+\begin{itemize}
+    \item 被称为"世界数字游民之都"
+    \item 生活成本相对较低(月均约1000美元,约合7000-7500元)
+    \item 配备高速网络,到处有咖啡馆
+    \item 活跃的数字游民社群
+    \item 气候宜人,环境适合长期生活
+\end{itemize}
+
+\textbf{生活成本参考}:
+\begin{itemize}
+    \item 住宿: 250-500美元/月
+    \item 餐饮: 100-250美元/月
+    \item 整体费用: 700-1200美元/月
+\end{itemize}
+
+\textbf{适合人群}: 数字游民、预算有限的旅居者、喜欢安静环境的人
+
+\textbf{最佳季节}: 11-2月(凉爽季节)
+
+\subsubsection{泰国普吉岛}
+
+\textbf{核心优势}:
+\begin{itemize}
+    \item 海岛生活,风景优美
+    \item 海鲜丰富,水上活动多样
+    \item 国际化程度高
+\end{itemize}
+
+\textbf{生活成本参考}:
+\begin{itemize}
+    \item 月均生活费用: 约2550美元(高端)
+    \item 住宿: 约750美元/月(Airbnb)
+    \item 在泰国属于生活成本较高的岛屿城市
+\end{itemize}
+
+\textbf{适合人群}: 喜欢海岛生活、预算较宽裕的旅居者
+
+\textbf{最佳季节}: 11-4月(旱季)
+
+\subsubsection{印尼巴厘岛}
+
+\textbf{核心优势}:
+\begin{itemize}
+    \item 热带海岛风情
+    \item 文化独特,宗教氛围浓厚
+    \item 瑜伽和心灵修行中心
+\end{itemize}
+
+\textbf{生活成本参考}:
+\begin{itemize}
+    \item 与普吉岛生活成本大致相当
+    \item 整体比泰国高10-20\%
+    \item 旅居热门区域有乌布、仓古等
+\end{itemize}
+
+\textbf{适合人群}: 瑜伽爱好者、心灵修行者、喜欢海岛生活的人
+
+\textbf{最佳季节}: 4-10月(旱季)
+
+\subsubsection{马来西亚吉隆坡}
+
+\textbf{核心优势}:
+\begin{itemize}
+    \item 东盟城市中生活费较低(2020年排名第10)
+    \item 基础设施和医疗水平较好
+    \item 英文普及率高,沟通便利
+\end{itemize}
+
+\textbf{生活成本参考}:
+\begin{itemize}
+    \item 别墅月租约500美元(约3100元人民币)
+    \item 推荐居住区: Bangsar、Mont Kiara等外籍人士社区
+\end{itemize}
+
+\textbf{适合人群}: 追求基础设施和医疗条件的旅居者
+
+\textbf{最佳季节}: 全年适宜
+
+\subsubsection{越南}
+
+\textbf{核心优势}:
+\begin{itemize}
+    \item 整体物价低廉
+    \item 适合长期旅居
+    \item 数字游民热门目的地
+\end{itemize}
+
+\textbf{注意事项}:
+\begin{itemize}
+    \item 现代化设施和国际学校水平相对有限
+    \item 建议先短期试住
+\end{itemize}
+
+\textbf{适合人群}: 预算有限的旅居者、冒险爱好者
+
+\subsection{东南亚旅居重要提醒}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{不要过度理想化}: 东南亚生活可能不如预期,需要降低期待
+    \item \textbf{先试住}: 在做长期决定前,建议先试住1个月体验真实生活
+    \item \textbf{考虑国内替代}: 中国的海南、云南(非核心景区)也是很好的旅居选择,1000元可能租到三室一厅
+    \item \textbf{注意签证}: 提前了解签证政策,准备相关材料
+    \item \textbf{医疗保障}: 了解当地医疗水平,购买医疗保险
+\end{itemize}
+
+\newpage
+
+\section{沟通与社交}
+
+\subsection{语言学习计划}
+
+\subsubsection{行前准备}
+
+\begin{itemize}
+    \item 目标水平: [例如:日常会话/商务交流/流利表达]
+    \item 学习资源: [列出书籍、app、网站等]
+    \item 每日学习时间: [例如:每天1-2小时]
+\end{itemize}
+
+\subsubsection{到达后提升}
+
+\begin{itemize}
+    \item 报名当地语言课程: [学校名称、费用、时长]
+    \item 语言交换伙伴: [如何找到语伴]
+    \item 日常练习机会: [商店、餐馆、社交活动等]
+\end{itemize}
+
+\subsection{建立社交圈}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3cm}p{6cm}p{4cm}}
+\toprule
+\textbf{社交渠道} & \textbf{具体方式} & \textbf{注意事项} \\
+\midrule
+兴趣社群 & 参加当地运动、艺术、读书等兴趣小组 & 主动参与,保持开放心态 \\
+\midrule
+语言课程 & 通过语言学校认识其他学习者 & 积极交流,课后多联系 \\
+\midrule
+网络平台 & 使用Meetup、Facebook等平台找到活动 & 确认活动真实性,注意安全 \\
+\midrule
+志愿者活动 & 参加当地公益或社区活动 & 选择适合自己能力的项目 \\
+\midrule
+工作场所 & 通过兼职、远程工作结识同事 & 保持专业,建立良好关系 \\
+\bottomrule
+\end{tabular}
+\caption{社交渠道与方式}
+\end{table}
+
+\section{工作与学习}
+
+\subsection{远程工作}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{当前工作}: [说明是否继续现有远程工作]
+    \item \textbf{时差处理}: [如何应对时差,安排工作时间]
+    \item \textbf{网络要求}: [网络速度、稳定性要求]
+    \item \textbf{税务问题}: [了解远程工作的税务影响]
+\end{itemize}
+
+\subsection{当地兼职}
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{工作许可}: [确认签证是否允许工作]
+    \item \textbf{求职渠道}: [当地招聘网站、中介、人脉推荐]
+    \item \textbf{常见职位}: [中文教师、服务员、导游等]
+    \item \textbf{薪资水平}: [当地最低工资、常见薪资范围]
+\end{itemize}
+
+\subsection{学习进修}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3cm}p{5cm}p{2cm}p{3cm}}
+\toprule
+\textbf{学习类型} & \textbf{推荐课程/学校} & \textbf{时长} & \textbf{费用} \\
+\midrule
+语言课程 & & & \\
+\midrule
+专业技能 & & & \\
+\midrule
+兴趣课程 & & & \\
+\midrule
+在线课程 & & & \\
+\bottomrule
+\end{tabular}
+\caption{学习选择}
+\end{table}
+
+\section{应急方案}
+
+\subsection{突发事件应对}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3cm}p{6cm}p{4cm}}
+\toprule
+\textbf{突发事件} & \textbf{应对措施} & \textbf{重要联系方式} \\
+\midrule
+护照遗失 & 联系使馆补办,准备证明材料 & 使馆电话: \\
+\midrule
+疾病/受伤 & 前往医院,使用保险 & 紧急电话: \\
+\midrule
+遭遇盗窃 & 报警,冻结银行卡,联系银行 & 报警电话: \\
+\midrule
+资金问题 & 联系家人汇款,寻求援助 & 家人电话: \\
+\midrule
+住宿问题 & 联系中介,寻找临时住所 & 中介电话: \\
+\bottomrule
+\end{tabular}
+\caption{突发事件应对方案}
+\end{table}
+
+\subsection{应急预案}
+
+\textbf{应急预案:}
+
+\begin{enumerate}[label=\arabic*., leftmargin=2em]
+    \item 准备应急资金,至少能维持3个月生活
+    \item 保存所有重要文件的电子版和复印件
+    \item 设置紧急联系人,定期联系报平安
+    \item 购买综合保险,覆盖主要风险
+    \item 提前了解当地中国使领馆的位置和联系方式
+\end{enumerate}
+
+\section{总结与展望}
+
+\subsection{预期收获}
+
+通过这次旅居经历,我期望获得:
+
+\begin{itemize}[leftmargin=2em]
+    \item \textbf{语言能力}: 达到[具体语言目标,如:法语B2水平]
+    \item \textbf{文化理解}: 深入了解[目的地]的文化和生活方式
+    \item \textbf{个人成长}: 增强独立性和适应能力
+    \item \textbf{视野拓展}: 通过跨文化体验,拓展思维方式
+    \item \textbf{人脉资源}: 建立国际化的社交网络
+\end{itemize}
+
+\subsection{风险评估与应对}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{3.5cm}p{5cm}p{4cm}}
+\toprule
+\textbf{潜在风险} & \textbf{发生概率/影响程度} & \textbf{应对措施} \\
+\midrule
+预算超支 & 中等 / 中等 & 严格控制支出,准备应急资金 \\
+\midrule
+文化适应困难 & 较低 / 高 & 提前学习文化,保持开放心态 \\
+\midrule
+安全问题 & 较低 / 极高 & 选择安全区域,购买保险 \\
+\midrule
+健康问题 & 较低 / 高 & 行前体检,购买医疗保险 \\
+\midrule
+提前结束旅居 & 较低 / 中等 & 保持灵活,接受不确定性 \\
+\bottomrule
+\end{tabular}
+\caption{风险评估与应对}
+\end{table}
+
+\subsection{后续规划}
+
+旅居结束后,我将:
+
+\begin{itemize}[leftmargin=2em]
+    \item 总结旅居经历,撰写游记或制作vlog
+    \item 将所学技能应用到工作生活中
+    \item 与新结识的朋友保持联系
+    \item 计划下一次旅居或旅行目的地
+    \item 分享经验,帮助其他有旅居计划的人
+\end{itemize}
+
+\vspace{1em}
+
+\textbf{结语:}
+
+旅居是一次宝贵的人生经历,无论遇到什么挑战,都将是成长的机会。保持开放、勇敢和谦逊的心态,拥抱未知,享受这段独特的旅程!
+
+\newpage
+
+\section*{附录}
+\addcontentsline{toc}{section}{附录}
+
+\subsection*{附录A: 行李清单}
+\addcontentsline{toc}{subsection}{附录A: 行李清单}
+
+\subsubsection*{重要文件}
+
+\begin{itemize}
+    \item 护照及签证
+    \item 机票、酒店预订确认单
+    \item 保险单
+    \item 驾照(如需要)
+    \item 国际信用卡和现金
+    \item 紧急联系方式列表
+\end{itemize}
+
+\subsubsection*{衣物鞋帽}
+
+\begin{itemize}
+    \item 当季衣物
+    \item 正装(至少一套)
+    \item 内衣袜(足够一周更换)
+    \item 舒适的步行鞋
+    \item 雨具
+    \item 睡衣
+\end{itemize}
+
+\subsubsection*{电子设备}
+
+\begin{itemize}
+    \item 笔记本电脑及充电器
+    \item 手机及充电器
+    \item 相机(如需要)
+    \item 转换插头
+    \item 移动电源
+    \item 耳机
+\end{itemize}
+
+\subsubsection*{日常用品}
+
+\begin{itemize}
+    \item 洗漱用品(旅行装)
+    \item 常用药品
+    \item 眼镜/隐形眼镜(备用)
+    \item 雨伞
+    \item 水壶
+    \item 背包
+\end{itemize}
+
+\subsection*{附录B: 紧急联系信息}
+\addcontentsline{toc}{subsection}{附录B: 紧急联系信息}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{p{4cm}p{6cm}}
+\toprule
+\textbf{联系人类型} & \textbf{联系方式} \\
+\midrule
+中国大使馆 & \\
+\midrule
+当地报警电话 & \\
+\midrule
+急救电话 & \\
+\midrule
+保险客服 & \\
+\midrule
+家人紧急联系人 & \\
+\midrule
+国内朋友 & \\
+\bottomrule
+\end{tabular}
+\caption{紧急联系信息}
+\end{table}
+
+\subsection*{附录C: 有用网站和App}
+\addcontentsline{toc}{subsection}{附录C: 有用网站和App}
+
+\subsubsection*{住宿预订}
+
+\begin{itemize}
+    \item Airbnb
+    \item Booking.com
+    \item [当地租房网站]
+\end{itemize}
+
+\subsubsection*{交通出行}
+
+\begin{itemize}
+    \item Google Maps
+    \item [当地交通app]
+    \item [当地火车/巴士预订网站]
+\end{itemize}
+
+\subsubsection*{语言学习}
+
+\begin{itemize}
+    \item Duolingo
+    \item [当地语言学习app]
+    \item [在线课程平台]
+\end{itemize}
+
+\subsubsection*{社交平台}
+
+\begin{itemize}
+    \item Meetup
+    \item Facebook Groups
+    \item [当地社交平台]
+\end{itemize}
+
+\end{document}
