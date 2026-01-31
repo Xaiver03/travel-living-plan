@@ -32,7 +32,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 │   └── 行前准备清单.md          # 准备事项清单
 ├── README.md                    # 项目说明
 ├── 项目完成报告.md              # 项目创建报告
-└── 中国旅居城市全指南.md        # 25+ 国内旅居城市指南 (34KB)
+├── 中国旅居城市全指南.md        # 35+ 国内旅居城市指南 (更新至2026-01-31)
+├── CLAUDE.md                    # 本文件
+├── LICENSE                      # MIT License
+└── .gitignore                   # Git 忽略文件配置
 ```
 
 ## 🔧 Core Commands
